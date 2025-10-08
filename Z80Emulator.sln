@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Z80Emulator", "Z80Emulator\Z80Emulator.csproj", "{4FCED3A1-76F7-4E92-876F-9E7BAAE3733F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4FCED3A1-76F7-4E92-876F-9E7BAAE3733F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4FCED3A1-76F7-4E92-876F-9E7BAAE3733F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4FCED3A1-76F7-4E92-876F-9E7BAAE3733F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4FCED3A1-76F7-4E92-876F-9E7BAAE3733F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
