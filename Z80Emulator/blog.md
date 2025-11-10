@@ -195,7 +195,7 @@ so we turn then to the [Bresenham algorithm](https://en.wikipedia.org/wiki/Brese
 on integer arithmetic. One may be surprised to see a graphics algorithm used here, but it provides an elegant solution
 when one has to handle ratios with a cumulated error. It allows the code to be simultaneously efficient and accurate.
 
-Here the main loop of the clock thread, demonstrating the Bresenham algorithm:
+Here the main loop of the clock thread, demonstrating the Bresenham algorithm:!çà
 ```csharp
 // generate regular pulses aligned to the desired frequency
 private void Pulsar()
@@ -231,6 +231,9 @@ I achieve 7-8 Mhz emulation on my 2020 MacBook Pro, which is far enough for a ZX
 10Mhz and above, but a single loop takes too much time, and the delay slowly builds up.
 Note that it can reach higher emulation speed by batching notifications, but it will lose the timing accuracy; also, 
 the algorithm works best if the internal frequency is above the emulated frequency.
+
+## Stuff gets edgy
+
 
 Next post will cover the buses.
 
