@@ -171,7 +171,7 @@ Alas, this approach has more or less serious consequences, depending on the hard
 the ZX Spectrum relied on the Z80 to generated (crude) sound waves. Result would be catastrophic based on previously
 described approach, since wave generation will happen in bursts every 1/50th of a second; meaning you either do not
 support sound, or try to somehow detects what sound the code is trying to generate to emulate it properly.
-The ZX 81 is even trickier, as its CPU is directly involved in generating the **VIDEO SIGNAL**. You can 
+The ZX 80 is even trickier, as its CPU is directly involved in generating the **VIDEO SIGNAL**. You can 
 replicate the default behaviour, which is text based. But some software replaced this default behaviour in order
 to have finer graphic display and this will be next to impossible to replicate.
 

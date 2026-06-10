@@ -6,6 +6,7 @@ namespace Z80Emulator;
 [Flags]
 public enum CPUSignals
 {
+    NONE = 0,
     M1 = 1,
     MREQ = 2,
     IORQ = 4,
@@ -14,7 +15,6 @@ public enum CPUSignals
     RFSH = 32,
     HALT = 64,
     BUSACK = 128,
-
 }
 
 /// <summary>

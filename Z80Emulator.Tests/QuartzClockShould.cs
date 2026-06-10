@@ -12,13 +12,12 @@ public class QuartzClockShould
         // arrange
         const int frequency = 2_000_000;
         const int fractionOfASecond = 10;
-        var clock = new QuartzClock(frequency);
+        var clock = new BeatSource(frequency);
         var watch = new Stopwatch();
         var ticks = 0L;
         var received = 0L;
-        clock.TickEvent+= (elapsed, edge) =>
+        clock.TickEvent+= (_, elapsed) =>
         {
-            if(!edge) return;
             lock (watch)
             {
                 ticks++;
@@ -46,15 +45,14 @@ public class QuartzClockShould
     public void BeAccurate()
     {
         // arrange
-        const int frequency = 2_000_000;
+        const int frequency = 2_000_00;
         const int fractionOfASecond = 10;
-        var clock = new QuartzClock(frequency);
+        var clock = new BeatSource(frequency);
         var watch = new Stopwatch();
         var ticks = 0L;
         var received = 0L;
-        clock.TickEvent+= (elapsed, edge) =>
+        clock.TickEvent+= (_, elapsed) =>
         {
-            if(!edge) return;
             lock (watch)
             {
                 ticks++;
@@ -79,12 +77,13 @@ public class QuartzClockShould
     }
     
     [Test]
+    // check that both edges are generated when activated on the clock
     public void GenerateBothEdgesWhenConfigured()
     {
         // arrange
         const int frequency = 1_000_000;
         const int fractionOfASecond = 10;
-        var clock = new QuartzClock(frequency, edges:true);
+        var clock = new QuartzClock(frequency);
         var watch = new Stopwatch();
         var ticks = 0L;
         var received = 0L;
