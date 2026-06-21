@@ -11,6 +11,7 @@ internal class SteppableClock : IWaitableClock
     
     private bool _awaitingRise;
     private bool _awaitingFall;
+    private bool _aborted;
 
     public void Rise()
     {
@@ -72,9 +73,17 @@ internal class SteppableClock : IWaitableClock
     {
         while (!_awaitingFall)
         {
+            if (_aborted)
+            {
+                Assert.Fail("Clock already stopped");
+            }
             if (!Monitor.Wait(_lock, 500))
             {
-                Assert.Fail("Timeout waiting for the component to reach the clock edge");
+                if (_aborted)
+                {
+                    Assert.Fail("Clock already stopped");
+                }
+                Assert.Fail("Timeout waiting for the component to reach the falling edge");
             }
         }
 
@@ -85,16 +94,26 @@ internal class SteppableClock : IWaitableClock
     {
         while (!_awaitingRise)
         {
+            if (_aborted)
+            {
+                Assert.Fail("Clock already stopped");
+            }
             if (!Monitor.Wait(_lock, 500))
             {
-                Assert.Fail("Timeout waiting for the component to reach the clock edge");
+                if (_aborted)
+                {
+                    Assert.Fail("Clock already stopped");
+                }
+                Assert.Fail("Timeout waiting for the component to reach rising edge");
             }
         }
 
         _awaitingRise = false;
     }
 
-    public void WaitRise()
+    // explicit implementation to prevent accidental usage in tests
+    // the test thread can't wait on signal it is supposed to raised.
+    void IWaitableClock.WaitRise()
     {
         lock (_lock)
         {
@@ -113,7 +132,7 @@ internal class SteppableClock : IWaitableClock
         }
     }
 
-    public void WaitFall()
+    void IWaitableClock.WaitFall()
     {
         lock (_lock)
         {
@@ -135,6 +154,7 @@ internal class SteppableClock : IWaitableClock
     {
         lock (_lock)
         {
+            _aborted = true;
             _token.Cancel();
             Monitor.PulseAll(_lock);
         }

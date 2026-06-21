@@ -7,13 +7,21 @@ public class DynamicRam
     private readonly ushort _baseAddress;
     private readonly ushort _endAddress;
 
-    public DynamicRam(Buses systemBus, ushort memorySize, ushort baseAddress = 0)
+    public DynamicRam(Buses systemBus, ushort memorySize, ushort baseAddress = 0): this(systemBus, new byte[memorySize], memorySize, baseAddress)
+    {
+    }
+
+    public DynamicRam(Buses systemBus, byte[] memory, ushort baseAddress = 0) : this(systemBus, (byte[])memory.Clone(), (ushort)memory.Length, baseAddress)
+    {
+    }
+    
+    private DynamicRam(Buses systemBus, byte[] memory, ushort memorySize, ushort baseAddress)
     {
         _systemBus = systemBus;
         _systemBus.CpuSignalsChanged += OnCpuSignalsChanged;
-        _memory = new byte[memorySize];
+        _memory = memory;
         _baseAddress = baseAddress;
-        _endAddress = (ushort)(baseAddress + memorySize - 1);
+        _endAddress = (ushort) (memorySize+baseAddress-1);
     }
 
     private void OnCpuSignalsChanged(object arg1, CPUSignals signals)

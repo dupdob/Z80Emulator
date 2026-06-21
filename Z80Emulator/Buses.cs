@@ -34,12 +34,22 @@ public enum BusSignals
 public class Buses
 {
     private CPUSignals _cpuSignals;
+    private ushort _address;
 
     /// <summary>
     /// Gets or sets the address on the bus (16 bits).
     /// </summary>
-    public ushort Address { get; set; }
-    
+    public ushort Address
+    {
+        get => _address;
+        set
+        {
+            if (_address == value) return;
+            _address = value;
+            CpuSignalsChanged?.Invoke(this, _cpuSignals);
+        }
+    }
+
     /// <summary>
     /// Gets or sets the data on the bus (8 bits).
     /// </summary>
@@ -61,5 +71,4 @@ public class Buses
     }
 
     public BusSignals BusSignals { get; set; }
-    
 }
